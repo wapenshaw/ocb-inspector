@@ -1,6 +1,7 @@
 // The magnifying glass over the settings. It rests on the settings in the table, and follows the pointer.
-const COLUMNS = 86, ROWS = 62, ZOOM = 3.4;
+const ZOOM = 3.4;
 const field = document.querySelector(".field"), lens = field.querySelector(".lens"), rows = [...document.querySelectorAll("tr[data-at]")];
+const { columns, rows: lines } = field.dataset;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let at = [0.5, 0.5], to = at, frame = 0, row = 0, timer = 0;
 
@@ -21,7 +22,7 @@ function show(i) {
   row = i;
   rows.forEach((r, j) => r.toggleAttribute("data-on", i === j));
   const [x, y] = rows[i].dataset.at.split(",").map(Number);
-  move((x + 0.5) / COLUMNS, (y + 0.5) / ROWS);
+  move((x + 0.5) / columns, (y + 0.5) / lines);
 }
 // It visits each setting in the table once, unless somebody takes over.
 function tour() { clearTimeout(timer); timer = setTimeout(() => { if (row + 1 < rows.length) { show(row + 1); tour(); } else show(0); }, 3200); }

@@ -1,0 +1,35 @@
+{
+  "columns": 86,
+  "rows": 62,
+  "settings": 5332,
+  "changed": 90,
+  "examples": [
+    {
+      "name": "P-Core Turbo Ratio Offset Value",
+      "saved": "+2",
+      "usual": "Auto",
+      "at": [
+        8,
+        48
+      ]
+    },
+    {
+      "name": "E-Core Turbo Ratio Offset Value",
+      "saved": "+2",
+      "usual": "Auto",
+      "at": [
+        36,
+        48
+      ]
+    },
+    {
+      "name": "P-Core Ratio Apply Mode",
+      "saved": "Turbo Ratio Offset",
+      "usual": "All Core",
+      "at": [
+        76,
+        47
+      ]
+    }
+  ]
+}

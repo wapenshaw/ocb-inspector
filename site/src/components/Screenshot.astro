@@ -1,0 +1,15 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  picture: ImageMetadata;
+  /** A closer view for phones. */
+  phone?: ImageMetadata;
+  alt: string;
+}
+const { picture, phone, alt } = Astro.props;
+---
+<picture>
+  {phone && <source media="(max-width: 600px)" srcset={phone.src} width={phone.width} height={phone.height}>}
+  <img class="shot" src={picture.src} width={picture.width} height={picture.height} loading="lazy" alt={alt}>
+</picture>
