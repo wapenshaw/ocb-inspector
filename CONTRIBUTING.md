@@ -76,7 +76,14 @@ git diff --check
 release pull request open that bumps the version in `Cargo.toml`, `Cargo.lock`,
 `ui/package.json` and `tauri.conf.json`. Merging it tags `vX.Y.Z` and opens a draft release; the
 [release workflow](.github/workflows/release.yml) then builds the portable Windows and Linux
-zips, attaches them with `SHA256SUMS` and signed build provenance, and publishes the release.
+zips, attaches them with `SHA256SUMS` and signed build provenance, and publishes the release. It
+then updates the website.
+
+## The website
+
+[ocb.wapenshaw.dev](https://ocb.wapenshaw.dev) is in [`site/`](site/README.md), which explains how to
+preview, change and deploy it. It deploys by itself after each release and when `site/` changes on
+`master`. Commit its changes as `docs(site): …` or `ci(site): …`, so they stay out of the changelog.
 
 ## Rules that keep written profiles safe
 
