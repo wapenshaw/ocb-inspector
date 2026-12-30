@@ -1,9 +1,10 @@
 name: Site
 
 # Builds ocb.wapenshaw.dev (site/) and deploys it to Cloudflare as a static-assets Worker.
-# It runs when site/ changes on master or by hand, and release.yml calls it once a release
-# is published, so the version and the download links change only after the zips are up.
-# The page names the latest published release; a draft never counts.
+# release.yml calls it once a release is published, so the page, its version and its download
+# links change together with the app, and only after the zips are up. A change to site/ on
+# master is only built, to find mistakes before the release; it goes live with the next one,
+# or with a run by hand. The page names the latest published release; a draft never counts.
 on:
   push:
     branches: [master]
@@ -11,7 +12,16 @@ on:
       - "site/**"
       - ".github/workflows/site.yml"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy the site; without it, only build"
+        type: boolean
+        default: true
   workflow_call:
+    inputs:
+      deploy:
+        type: boolean
+        required: true
     secrets:
       CLOUDFLARE_API_TOKEN:
         required: true
@@ -52,7 +62,12 @@ jobs:
           tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
           echo "OCB_TAG=$tag" >> "$GITHUB_ENV"
 
-      - name: Build and deploy
+      - name: Build
+        run: npm run build
+
+      # A push has no inputs, so it stops here.
+      - name: Deploy
+        if: inputs.deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -60,6 +75,7 @@ jobs:
 
       # A new version takes a moment to reach every Cloudflare location.
       - name: Check the live page
+        if: inputs.deploy
         run: |
           for attempt in $(seq 1 12); do
             if curl -fsS https://ocb.wapenshaw.dev/ | grep -q "Version ${OCB_TAG#v},"; then

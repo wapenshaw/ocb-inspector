@@ -82,8 +82,8 @@ then updates the website.
 ## The website
 
 [ocb.wapenshaw.dev](https://ocb.wapenshaw.dev) is in [`site/`](site/README.md), which explains how to
-preview, change and deploy it. It deploys by itself after each release and when `site/` changes on
-`master`. When a change alters what the app does or how it looks, [update the page
+preview, change and deploy it. It deploys by itself with each release, so a merged change to
+it waits for the next one. When a change alters what the app does or how it looks, [update the page
 too](site/README.md#before-a-release). Commit its changes as `docs(site): …` or `ci(site): …`, so
 they stay out of the changelog.
 

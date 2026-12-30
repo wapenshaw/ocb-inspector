@@ -19,7 +19,7 @@ npm run preview    # the finished page with its security headers, at http://127.
 | Search engine and link-preview text | `src/components/SearchTags.astro` |
 | The look | `src/styles/site.css` |
 
-A change to the app and to its page can go in the same pull request. The page goes live when it is merged, so if it describes something that isn't released yet, merge it just before the release.
+A change to the app and to its page can go in the same pull request. Both reach people with the next release.
 
 ## Before a release
 
@@ -32,12 +32,9 @@ The version and the download links change by themselves. If the release changes 
 
 ## Deploy
 
-[`site.yml`](../.github/workflows/site.yml) deploys by itself:
+[`site.yml`](../.github/workflows/site.yml) deploys by itself after each release, once its downloads are published. A change to `site/` that reaches `master` is only built, to find mistakes, and goes live with the next release.
 
-- after each release, once its downloads are published, with the new version and links
-- when a change to `site/` reaches `master`
-
-To deploy again without a change, run it from the Actions tab (Site, Run workflow) or with `gh workflow run site.yml`. The last step checks that the live page shows the latest release.
+A change to `site/` alone doesn't start a release. To put a small fix live sooner, run it from the Actions tab (Site, Run workflow) or with `gh workflow run site.yml`. This deploys everything in `site/` on `master`, so first check that nothing there describes a feature that isn't released. The last step checks that the live page shows the latest release.
 
 To deploy from your own computer:
 
