@@ -1,0 +1,41 @@
+---
+// What search engines and link previews read.
+import inspect from "../assets/inspect.webp";
+import { headline, repo, systems } from "../data/app";
+import { notes, version } from "../data/release";
+
+const url = new URL("/", Astro.site).href;
+const image = new URL("/og.png", Astro.site).href;
+const app = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "OCB Inspector",
+  description: "Opens MSI .ocb overclocking profiles on a PC, shows their BIOS settings next to the defaults, and compares profiles across BIOS versions.",
+  url,
+  image,
+  screenshot: new URL(inspect.src, Astro.site).href,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: systems.short,
+  softwareVersion: version,
+  downloadUrl: notes,
+  license: `${repo}/blob/master/LICENSE`,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Person", name: "Siddharth Abbineni", url: "https://www.siddharthabbineni.in" },
+  sameAs: [repo],
+};
+---
+<meta name="description" content="Open an MSI .ocb overclocking profile on your PC and see its BIOS settings next to their defaults. Compare profiles across BIOS versions. Free, for Windows and Linux.">
+<meta name="author" content="Siddharth Abbineni">
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OCB Inspector">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={headline}>
+<meta property="og:description" content="Open an .ocb file on your PC and see its BIOS settings next to their defaults.">
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`A heat map of a profile's settings under a magnifying glass, with the words ${headline}.`}>
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(app)} />

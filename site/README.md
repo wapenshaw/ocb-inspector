@@ -1,16 +1,34 @@
 # ocb.wapenshaw.dev
 
-OCB Inspector's website: plain HTML, CSS and a little JavaScript, served by Cloudflare as a static-assets Worker. It's separate from the app and has no framework.
+OCB Inspector's website: a static page made with [Astro](https://docs.astro.build) and served by Cloudflare as a static-assets Worker. It's separate from the app.
 
 ## Change the page
 
 ```sh
 cd site
 npm ci
-npm run preview    # writes dist/ and serves it at http://127.0.0.1:4175/
+npm run dev        # shows changes as you save them, at http://localhost:4321/
+npm run preview    # the finished page with its security headers, at http://127.0.0.1:4175/
 ```
 
-Edit the files in `src/`, then open a pull request. The page goes live when it is merged.
+| To change | Edit |
+| --- | --- |
+| Which boards and systems work | `src/data/app.ts` (the README has them too) |
+| The page's sections and text | `src/pages/index.astro` |
+| The pictures of the app | nothing: run `npm run pictures` |
+| Search engine and link-preview text | `src/components/SearchTags.astro` |
+| The look | `src/styles/site.css` |
+
+A change to the app and to its page can go in the same pull request. The page goes live when it is merged, so if it describes something that isn't released yet, merge it just before the release.
+
+## Before a release
+
+The version and the download links change by themselves. If the release changes how the app looks, or which boards it works with, also:
+
+1. Update the boards in `src/data/app.ts` and the README.
+2. Run `npm run pictures` and look at what changed.
+
+`npm run pictures` opens the app's interface in Chrome and takes every picture on the page again, with the heat map, its numbers and the link-preview card. It needs `pnpm install` in `ui/` and the preview data in `ui/public/mock`. That data comes from private profiles and BIOS images and must never be committed, so GitHub can't run this. If the data is somewhere else, put its folder in `OCB_PREVIEW_DATA`. The pictures leave out the app's version, so they stay right until the app looks different.
 
 ## Deploy
 
@@ -46,10 +64,8 @@ Set the token with `gh secret set CLOUDFLARE_API_TOKEN`, which asks for the valu
 
 ## How it works
 
-- `build.mjs` fills in the version and the download links. It takes the release tag from `OCB_TAG`, otherwise the version in `.release-please-manifest.json`. That file changes before a release has its downloads, so always pass `OCB_TAG` when you deploy.
-- `src/field.webp` has one square for each setting in a real profile. `art/field.mjs` draws it from a report of the app. It keeps no names or values. If it changes, change the numbers in `index.html` and the places (`data-at`) in the table.
-- `src/lens.js` moves the magnifying glass. Without JavaScript the picture and the table are still there, and with reduced motion the glass does not move by itself.
-- `inspect.webp`, `compare.webp`, `browse.webp` and `inspect-phone.webp` are pictures of the app's interface with its preview data (`ui/public/mock`, not in Git), in dark mode at twice the size. The preview says v0.1.0: change `version` in `ui/src/api/mock.ts` to the real one while taking them, and do not commit that.
-- `src/og.png`, the link-preview card, is the top of the page at 1200 × 630. Take it again when that changes.
+- `src/data/release.ts` works out the version and the download links. It takes the release tag from `OCB_TAG`, otherwise the version in `.release-please-manifest.json`. That file changes before a release has its downloads, so always pass `OCB_TAG` when you deploy.
+- The heat map has one square for each setting in a real profile. It keeps no names or values, except the three in the table under it, which are listed in `art/pictures.mjs`.
+- `src/scripts/lens.js` moves the magnifying glass. Without JavaScript the picture and the table are still there, and with reduced motion the glass does not move by itself.
 - The colours are the app's own dark mode, from `ui/src/app.css`.
-- The Content-Security-Policy in `src/_headers` allows no inline styles or scripts, and the build stops if a page has one. It allows Cloudflare Web Analytics, whose script Cloudflare adds to the page.
+- The Content-Security-Policy in `public/_headers` allows no inline styles or scripts, and the build stops if a page has one. It allows Cloudflare Web Analytics, whose script Cloudflare adds to the page.

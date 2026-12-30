@@ -1,0 +1,26 @@
+---
+// The settings of one real profile as a heat map, with a magnifying glass over it.
+// `npm run pictures` writes the picture and its numbers together.
+import picture from "../assets/heat-map.webp";
+import map from "../data/heat-map.json";
+
+const count = map.settings.toLocaleString("en-US");
+---
+<figure>
+  <div class="field" data-columns={map.columns} data-rows={map.rows}>
+    <img src={picture.src} width={picture.width} height={picture.height} alt={`A heat map of ${count} small squares. Most are dark blue. The ${map.changed} settings that aren't at their default glow yellow, in a few clusters.`}>
+    <i class="lens" hidden></i>
+  </div>
+  <figcaption>One real profile. Each square is one of its {count} settings. The {map.changed} yellow ones aren't at their default, and the BIOS changed many of those by itself.</figcaption>
+  <table>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Saved</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+      {map.examples.map(({ name, saved, usual, at }) => (
+        <tr data-at={at.join(",")}><th scope="row">{name}</th><td>{saved}</td><td>{usual}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</figure>
+<script>
+  import "../scripts/lens.js";
+</script>

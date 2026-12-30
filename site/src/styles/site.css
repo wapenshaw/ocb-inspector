@@ -1,5 +1,5 @@
 /* The colours are the app's own dark mode, from ui/src/app.css. */
-@font-face { font-family: "Oxanium"; src: url("/fonts/oxanium.woff2") format("woff2"); font-weight: 200 800; font-display: swap }
+@font-face { font-family: "Oxanium"; src: url("@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap }
 :root {
   --paper: #0b0a1c; --surface: #110f26; --ink: #f1eeff; --quiet: #ada8cc; --rule: #2b2856;
   --accent: #ffb37a; --hot: #ffd98a; --side: clamp(20px, 5vw, 72px);
@@ -31,7 +31,7 @@ header a { color: var(--ink); text-decoration: none; padding: 8px 0 }
 .field:has(.lens:not([hidden])) { cursor: none }
 .lens {
   position: absolute; left: 0; top: 0; width: 24%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
-  border: clamp(5px, .7vw, 9px) solid #f4f2fa; background: var(--paper) url("/field.webp") no-repeat; box-shadow: 0 10px 40px #0b0a1ccc;
+  border: clamp(5px, .7vw, 9px) solid #f4f2fa; background: var(--paper) url("../assets/heat-map.webp") no-repeat; box-shadow: 0 10px 40px #0b0a1ccc;
 }
 .lens::after { content: ""; position: absolute; left: 88%; top: 82%; width: 52%; height: 12%; border-radius: 9px; background: #f4f2fa; transform: rotate(45deg); transform-origin: 0 50% }
 figcaption { margin-top: 16px; font-size: 16px; color: var(--quiet) }

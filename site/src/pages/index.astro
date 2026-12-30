@@ -1,0 +1,81 @@
+---
+import browse from "../assets/browse.webp";
+import compare from "../assets/compare.webp";
+import inspectPhone from "../assets/inspect-phone.webp";
+import inspect from "../assets/inspect.webp";
+import Fact from "../components/Fact.astro";
+import HeatMap from "../components/HeatMap.astro";
+import Screenshot from "../components/Screenshot.astro";
+import SearchTags from "../components/SearchTags.astro";
+import { boards, headline, repo, systems } from "../data/app";
+import { checksums, linux, version, windows } from "../data/release";
+import Page from "../layouts/Page.astro";
+---
+<Page title="OCB Inspector: open MSI .ocb overclocking profiles on your PC">
+  <SearchTags slot="head" />
+  <header>
+    <a class="name" href="/"><img src="/icon.svg" width="36" height="36" alt="">OCB Inspector</a>
+    <a href={repo}>GitHub</a>
+  </header>
+
+  <main>
+    <section class="top">
+      <div class="say">
+        <h1>{headline}</h1>
+        <p>A profile saved on one BIOS version won't load on another. Open the old <span class="file">.ocb</span> file on your PC, see which settings aren't at their default, and enter them again in the new BIOS.</p>
+        <p class="get"><a class="main" href={windows}>Download for Windows</a> <a href={linux}>Download for Linux</a></p>
+        <p class="small">Version {version}, free and open source</p>
+      </div>
+      <HeatMap />
+    </section>
+
+    <section class="wide">
+      <h2>Saved settings next to their defaults</h2>
+      <p>Open a profile together with the BIOS file that saved it. You get the same menus and names as in your BIOS, because the app reads them from that file. What it can't match, it leaves out instead of guessing.</p>
+      <Screenshot picture={inspect} phone={inspectPhone} alt="OCB Inspector with a profile open: the BIOS menus on the left, and a list of settings with their saved and default values. P-Core Ratio Apply Mode is marked as not at default." />
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>Compare two profiles</h2>
+        <p>They can come from different BIOS versions, such as before and after an update.</p>
+        <Screenshot picture={compare} alt="Two profiles side by side. The CPU ratio and voltage settings that differ are listed with both values." />
+      </div>
+      <div>
+        <h2>Look through a BIOS</h2>
+        <p>You don't need a profile for this. Each setting shows its default and what else it allows.</p>
+        <Screenshot picture={browse} alt="The Overclocking menu of a BIOS file, with the default and the allowed values of each setting." />
+      </div>
+    </section>
+
+    <section class="facts">
+      <h2>Which boards it works with</h2>
+      <dl>
+        <Fact name="Looking through a BIOS">{boards.browse}</Fact>
+        <Fact name="Opening a profile">{boards.inspect}{" "}<a href={`${repo}/issues/new?template=profile_report.yml`}>Send a profile from your board</a> to help.</Fact>
+        <Fact name="Comparing profiles">{boards.compare}</Fact>
+      </dl>
+      <h2>What happens to your files</h2>
+      <dl>
+        <Fact name="They stay on your computer">The app only goes online to ask GitHub for new versions, and you can turn that off.</Fact>
+        <Fact name="They aren't changed">The app only reads. Editing profiles is experimental and off until you turn it on.</Fact>
+      </dl>
+    </section>
+
+    <section class="facts" id="download">
+      <h2>Download version {version}</h2>
+      <dl>
+        <Fact><a slot="name" href={windows}>Windows</a>{systems.windows}. Unzip it and run <span class="file">ocb-inspector</span>. There is no installer. The app isn't signed, so Windows may warn you the first time: choose More info, then Run anyway.</Fact>
+        <Fact><a slot="name" href={linux}>Linux</a>{systems.linux}. <a href={`${repo}#linux`}>See which packages it needs</a>.</Fact>
+        <Fact name="Check your download">Compare it with the <a href={checksums}>SHA-256 checksums</a>.</Fact>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <a href={`${repo}/blob/master/LICENSE`}>MIT license</a>
+    <a href={`${repo}/releases`}>All versions</a>
+    <a href="https://wapenshaw.dev">More apps by Siddharth Abbineni</a>
+    <p>Not affiliated with MSI.</p>
+  </footer>
+</Page>

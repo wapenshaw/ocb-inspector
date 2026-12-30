@@ -1,0 +1,8 @@
+---
+// One row of a list: a name (or the slot "name", for a link) and what there is to say about it.
+interface Props {
+  name?: string;
+}
+const { name } = Astro.props;
+---
+<div><dt><slot name="name">{name}</slot></dt><dd><slot /></dd></div>
