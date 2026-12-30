@@ -6,7 +6,8 @@
 
 <p align="center">
   Thermal vision for your BIOS profiles.<br>
-  Open an MSI OC profile (<code>.ocb</code>) on your PC and see what's inside.
+  Open an MSI OC profile (<code>.ocb</code>) on your PC and see what's inside.<br>
+  <a href="https://ocb.wapenshaw.dev">ocb.wapenshaw.dev</a>
 </p>
 
 <p align="center">
