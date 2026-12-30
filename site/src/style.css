@@ -1,0 +1,83 @@
+/* The colours are the app's own dark mode, from ui/src/app.css. */
+@font-face { font-family: "Oxanium"; src: url("/fonts/oxanium.woff2") format("woff2"); font-weight: 200 800; font-display: swap }
+:root {
+  --paper: #0b0a1c; --surface: #110f26; --ink: #f1eeff; --quiet: #ada8cc; --rule: #2b2856;
+  --accent: #ffb37a; --hot: #ffd98a; --side: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box }
+html { overflow-x: clip; background: var(--paper); color: var(--ink); color-scheme: dark; -webkit-text-size-adjust: 100% }
+body { margin: 0 auto; max-width: 1400px; padding: 0 var(--side); font: 400 18px/1.55 "Oxanium", "Segoe UI", system-ui, sans-serif }
+h1, h2, p, dl, dd, figure { margin: 0 }
+h1 { font-size: clamp(34px, 3.75vw, 54px); line-height: 1.08; font-weight: 700; letter-spacing: -.015em; text-wrap: balance }
+h2 { font-size: clamp(25px, 2.4vw, 33px); line-height: 1.2; font-weight: 650; text-wrap: balance }
+img { display: block; max-width: 100%; height: auto }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { color: var(--hot) }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; border-radius: 3px }
+.file { white-space: nowrap; color: var(--ink) }
+
+header { display: flex; justify-content: space-between; align-items: center; height: 84px }
+header a { color: var(--ink); text-decoration: none; padding: 8px 0 }
+.name { display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 20px }
+
+.top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: 20px 0 0 }
+.say p { margin-top: 22px; color: var(--quiet); font-size: 19px }
+.say .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px }
+.main { padding: 14px 26px; border-radius: 6px; background: var(--hot); color: var(--paper); font-weight: 650; text-decoration: none }
+.main:hover { background: #ffe7b5; color: var(--paper) }
+.say .small { margin-top: 18px; font-size: 16px }
+
+.field { position: relative; touch-action: pan-y }
+.field:has(.lens:not([hidden])) { cursor: none }
+.lens {
+  position: absolute; left: 0; top: 0; width: 24%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  border: clamp(5px, .7vw, 9px) solid #f4f2fa; background: var(--paper) url("/field.webp") no-repeat; box-shadow: 0 10px 40px #0b0a1ccc;
+}
+.lens::after { content: ""; position: absolute; left: 88%; top: 82%; width: 52%; height: 12%; border-radius: 9px; background: #f4f2fa; transform: rotate(45deg); transform-origin: 0 50% }
+figcaption { margin-top: 16px; font-size: 16px; color: var(--quiet) }
+table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 16px; line-height: 1.3; text-align: left }
+th, td { padding: 9px 12px 9px 0; font-weight: 400; vertical-align: top }
+th:first-child { width: 52% }
+thead th { color: var(--quiet) }
+tbody tr { border-top: 1px solid var(--rule) }
+td:nth-child(2) { color: var(--hot) }
+td:last-child { color: var(--quiet); padding-right: 0 }
+table button { all: unset; cursor: pointer }
+table button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; border-radius: 3px }
+tr[data-on] button, table button:hover { text-decoration: underline; text-decoration-color: var(--hot); text-underline-offset: .25em }
+
+.wide, .pair, .facts { margin-top: clamp(88px, 10vw, 144px) }
+.wide p, .pair p { margin-top: 12px; color: var(--quiet); max-width: 44em }
+.shot { margin-top: 30px; width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule) }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) }
+.pair > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start }
+.pair { row-gap: 0 }
+.facts h2 { margin-top: 64px }
+.facts h2:first-child { margin-top: 0 }
+dl { margin-top: 20px; display: grid; gap: 22px }
+dl div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 4px 32px }
+dt { font-weight: 600 }
+dd { color: var(--quiet) }
+
+footer { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: clamp(88px, 10vw, 144px); padding: 28px 0 48px; border-top: 1px solid var(--rule); font-size: 16px }
+footer a, footer p { color: var(--quiet) }
+footer p { margin-left: auto }
+.missing { padding: 30vh 0 }
+.missing p { margin-top: 20px }
+
+@media (max-width: 900px) {
+  .top, .pair { grid-template-columns: minmax(0, 1fr) }
+  .pair > div { display: block }
+  .pair > div + div { margin-top: 88px }
+  .top { padding-top: 8px; gap: 48px }
+  figcaption { margin-top: 30px }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px }
+  header { height: 72px }
+  .lens { width: 32% }
+  .main { flex: 1 1 100%; text-align: center }
+  dl div { grid-template-columns: minmax(0, 1fr) }
+  .pair .shot { aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 0 }
+  footer p { margin-left: 0 }
+}
